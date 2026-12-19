@@ -52,7 +52,7 @@ export function Abonos({ o, abonos, alCambiar }: Props) {
             {abonos.modo === 'plazo'
               ? a.pagos > 0 ? `y terminas ${entero(a.pagos)} ${a.pagos === 1 ? uno : varios} antes (${entero(a.con.filas.length)} pagos en vez de ${entero(a.sin.filas.length)}).` : 'pero el plazo casi no cambia.'
               : `y tu pago baja a ${pesos(a.con.filas.at(-2)?.pago ?? a.con.ultimoPago)} al final.`}
-            {' '}En total pagas {pesos(a.total)} menos{o.iva ? ', contando el IVA de los intereses' : ''}.
+            {' '}Sumando todo lo que dejas de pagar, desembolsas {pesos(a.total)} menos.
           </p>
           <p className="campo__ayuda">Antes de abonar, pregunta en tu banco si cobra comisión por pago anticipado y pide que el abono se aplique a capital, eligiendo si reduce el plazo o el pago.</p>
         </div>
