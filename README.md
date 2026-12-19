@@ -51,9 +51,13 @@ Así comparas parejo aunque una cobre apertura, otra seguro y otra se pague por 
   - Banxico publicó cambios a esta metodología (Circular 14/2026) que entran en vigor el 16 de noviembre de 2027.
 - Es una herramienta para comparar, no una oferta. El CAT y la tabla que te dé la institución son los que valen.
 
+## Descargo de responsabilidad
+
+Tasa es una herramienta informativa para comparar; no es una oferta, una recomendación ni asesoría financiera. El CAT y la tabla son estimaciones que pueden no coincidir con los de la institución. Confirma siempre con el contrato, el CAT y la tabla que te entreguen. Se usa bajo tu responsabilidad, tal cual y sin garantía. La página pide aceptar este aviso antes de usarla.
+
 ## Privacidad
 
-- Todo se calcula en tu navegador. No hay cuentas, cookies, analítica ni servidor propio.
+- Todo se calcula en tu navegador. No hay cuentas, cookies, analítica ni servidor propio. Lo único que se guarda, en tu propio navegador, es la fecha en que aceptaste el descargo de responsabilidad, para no volver a pedírtelo.
 - Lo que capturas solo vive en la dirección de la página, después del `#`. Esa parte nunca se le envía a ningún servidor, ni siquiera a GitHub Pages.
 - Las fuentes se sirven desde el mismo sitio, así que ninguna visita se le avisa a un tercero.
 - La versión publicada trae una política de seguridad del contenido: solo corre el código de la propia página y solo se conecta a ella misma.

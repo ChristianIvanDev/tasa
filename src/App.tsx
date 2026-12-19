@@ -8,6 +8,7 @@ import { Comparacion, type Calculo } from './components/Comparacion';
 import { Grafica } from './components/Grafica';
 import { Abonos } from './components/Abonos';
 import { TablaPagos } from './components/TablaPagos';
+import { Aviso, abrirDescargo } from './components/Aviso';
 
 const MAX = 3;
 
@@ -147,8 +148,17 @@ export function App() {
       </main>
 
       <footer className="pie">
-        <p>Tasa no guarda ni envía tus datos: todo se calcula en este navegador. <a href="https://github.com/ChristianIvanDev/tasa" rel="noopener" target="_blank">Código en GitHub</a></p>
+        <p>Tasa no envía tus datos: todo se calcula en este navegador. Es una estimación para comparar, no una oferta ni asesoría: <button type="button" className="enlace-descargo" onClick={abrirDescargo}>descargo de responsabilidad</button>. <a href="https://github.com/ChristianIvanDev/tasa" rel="noopener" target="_blank">Código en GitHub</a></p>
       </footer>
+      <Aviso
+        clave="tasa:descargo:v1"
+        nombre="Tasa"
+        fuenteOficial="la institución que te ofrece el crédito (su CAT, su contrato y su tabla de amortización), la Condusef o Banxico"
+        especificos={[
+          <><strong>El CAT y la tabla son estimaciones.</strong> Dependen de los datos que captures; la institución puede contar días exactos, redondear distinto o cobrar conceptos que aquí no aparecen.</>,
+          <><strong>No es una oferta ni una recomendación</strong> de contratar un crédito en particular.</>,
+        ]}
+      />
     </div>
   );
 }

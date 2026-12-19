@@ -92,6 +92,8 @@ async function region(nombre, desde, hasta = desde, margen = 16, todaLaPagina = 
 try {
   await cdp('Page.enable');
   await cdp('Runtime.enable');
+  // El descargo ya aceptado, para que no tape las capturas
+  await cdp('Page.addScriptToEvaluateOnNewDocument', { source: "try { localStorage.setItem('tasa:descargo:v1', '2026-12-18') } catch {}" });
   for (const modo of ['claro', 'oscuro']) {
     await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: modo === 'claro' ? 'light' : 'dark' }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
     await cdp('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
