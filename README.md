@@ -1,3 +1,5 @@
+<img src="public/favicon.svg" width="72" height="72" alt="">
+
 # Tasa
 
 **Compara créditos por lo que de verdad cuestan.** Capturas hasta tres ofertas tal como te las dieron (monto, tasa, plazo, comisiones, seguro e IVA) y Tasa calcula para cada una:

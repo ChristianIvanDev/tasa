@@ -80,9 +80,7 @@ export function App() {
     <div className="app">
       <header className="cabecera">
         <a className="marca" href="./" onClick={(e) => { e.preventDefault(); const x = ejemplo(); setEstado(x); setElegida(x.ofertas[0].id); }}>
-          <span className="marca__icono" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 18 L9 11 L13 14 L20 5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </span>
+          <img className="marca__logo" src="favicon.svg" alt="" width="34" height="34" />
           <span>Tasa</span>
         </a>
         <div className="cabecera__acciones">
