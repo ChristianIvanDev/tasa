@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Oferta, Tabla } from '../core/credito';
 import { NOMBRE_PERIODO } from '../core/credito';
 import { pesos } from '../formato';
+import { Deslizable } from './Deslizable';
 
 const PRIMEROS = 24;
 
@@ -16,7 +17,7 @@ export function TablaPagos({ o, tabla, alDescargar }: { o: Oferta; tabla: Tabla;
 
   return (
     <div>
-      <div className="tabla-envoltura">
+      <Deslizable nombre="Tabla de amortización">
         <table className="tabla">
           <caption className="oculto">Tabla de amortización de {o.nombre}</caption>
           <thead>
@@ -72,7 +73,7 @@ export function TablaPagos({ o, tabla, alDescargar }: { o: Oferta; tabla: Tabla;
             </tfoot>
           )}
         </table>
-      </div>
+      </Deslizable>
       <div className="acciones">
         {tabla.filas.length > PRIMEROS && (
           <button type="button" className="boton" onClick={() => setTodas((x) => !x)}>

@@ -427,7 +427,7 @@ input[type='search'] {
 
 .campo .segmentos {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 .campo .segmento {

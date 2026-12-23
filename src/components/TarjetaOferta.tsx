@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import type { Oferta, Periodicidad } from '../core/credito';
 import { NOMBRE_PERIODO, problemas } from '../core/credito';
 import { Numero } from './Campo';
@@ -14,6 +14,8 @@ const PERIODICIDADES: [Periodicidad, string][] = [['mensual', 'Mensual'], ['quin
 
 export function TarjetaOferta({ o, serie, alCambiar, alQuitar }: Props) {
   const id = useId();
+  // Empieza abierta si ya trae algo. Después solo la abre o la cierra la persona.
+  const [abierta, setAbierta] = useState(() => o.apertura > 0 || o.comisionPeriodo > 0 || o.seguroPeriodo > 0 || o.sistema !== 'fijo' || !o.iva);
   const faltas = problemas(o);
   const [, varios] = NOMBRE_PERIODO[o.periodicidad];
   return (
@@ -37,7 +39,7 @@ export function TarjetaOferta({ o, serie, alCambiar, alQuitar }: Props) {
         </div>
       </div>
 
-      <details className="oferta__mas" open={o.apertura > 0 || o.comisionPeriodo > 0 || o.seguroPeriodo > 0 || o.sistema !== 'fijo' || !o.iva}>
+      <details className="oferta__mas" open={abierta} onToggle={(e) => setAbierta(e.currentTarget.open)}>
         <summary>Comisiones, seguro e IVA</summary>
         <div className="rejilla">
           <Numero etiqueta="Comisión por apertura" sufijo="%" valor={o.apertura} alCambiar={(apertura) => alCambiar({ apertura })} />

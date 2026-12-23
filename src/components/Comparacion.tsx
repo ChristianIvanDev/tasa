@@ -1,6 +1,7 @@
 import type { Oferta, Tabla } from '../core/credito';
 import { NOMBRE_PERIODO, redondearCat } from '../core/credito';
 import { pesos, porciento, entero } from '../formato';
+import { Deslizable } from './Deslizable';
 
 export interface Calculo {
   o: Oferta;
@@ -50,7 +51,7 @@ export function Comparacion({ calculos }: { calculos: Calculo[] }) {
     <section className="bloque" aria-labelledby="comparacion-titulo">
       <h2 id="comparacion-titulo">Comparación</h2>
       {!mismoMonto && <p className="bloque__nota">Los montos son distintos: compara por CAT o por lo que cuesta cada $100, no por el total.</p>}
-      <div className="tabla-envoltura">
+      <Deslizable nombre="Comparación de ofertas">
         <table className="tabla tabla--comparar">
           <thead>
             <tr>
@@ -85,7 +86,7 @@ export function Comparacion({ calculos }: { calculos: Calculo[] }) {
             })}
           </tbody>
         </table>
-      </div>
+      </Deslizable>
     </section>
   );
 }
